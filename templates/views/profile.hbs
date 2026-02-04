@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {{>link}}
+    <title>{{title}}</title>
+    <style>
+        .profile-card {
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s;
+        }
+        .profile-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+        .profile-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 15px 15px 0 0;
+            padding: 30px;
+            text-align: center;
+        }
+        .profile-pic {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 5px solid white;
+            object-fit: cover;
+            margin-bottom: 15px;
+        }
+        .profile-info {
+            padding: 30px;
+        }
+        .info-label {
+            font-weight: 600;
+            color: #6c757d;
+        }
+        .btn-update {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            color: white;
+            padding: 10px 25px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        .btn-update:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+    </style>
+</head>
+<body>
+    {{>navbar}}
+    
+    <div class="container py-5 mt-5">
+        {{#if success}}
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            {{success}}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+        {{/if}}
+        
+        {{#if error}}
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            {{error}}
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+        {{/if}}
+        
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="card profile-card">
+                    <div class="profile-header">
+                        <h3>{{user.name}}</h3>
+                        <p class="mb-0">
+                            <i class="fas fa-user-tag"></i> 
+                            {{#eq user.role "admin"}}Administrator{{else}}Member{{/eq}}
+                        </p>
+                    </div>
+                    
+                    <div class="profile-info">
+                        <form action="/update-profile" method="POST">
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label class="form-label info-label">Full Name</label>
+                                    <input type="text" class="form-control" name="name" 
+                                           value="{{user.name}}" required>
+                                </div>
+                                
+                                <div class="col-md-6">
+                                    <label class="form-label info-label">Email Address</label>
+                                    <input type="email" class="form-control" value="{{user.email}}" disabled>
+                                    <small class="form-text text-muted">Email cannot be changed</small>
+                                </div>
+                                
+                                <div class="col-md-6">
+                                    <label class="form-label info-label">Phone Number</label>
+                                    <input type="tel" class="form-control" name="phone" 
+                                           value="{{user.phone}}" placeholder="Enter phone number">
+                                </div>
+                                
+                                <div class="col-md-6">
+                                    <label class="form-label info-label">Member Since</label>
+                                    <input type="text" class="form-control" 
+                                           value="{{formatDate user.createdAt}}" disabled>
+                                </div>
+                                
+                                <div class="col-12">
+                                    <label class="form-label info-label">Address</label>
+                                    <textarea class="form-control" name="address" rows="3" 
+                                              placeholder="Enter your address">{{user.address}}</textarea>
+                                </div>
+                                
+                                <div class="col-12 mt-4">
+                                    <div class="d-flex justify-content-between">
+                                        <a href="/" class="btn btn-outline-secondary">
+                                            <i class="fas fa-arrow-left"></i> Back to Home
+                                        </a>
+                                        <button type="submit" class="btn btn-update">
+                                            <i class="fas fa-save"></i> Update Profile
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                
+                <!-- User Stats Card -->
+                <div class="card mt-4 profile-card">
+                    <div class="card-body">
+                        <h5 class="card-title">
+                            <i class="fas fa-chart-line text-primary"></i> Your Activity
+                        </h5>
+                        <div class="row text-center mt-4">
+                            <div class="col-md-4">
+                                <div class="p-3">
+                                    <i class="fas fa-ticket-alt fa-3x text-success mb-3"></i>
+                                    <h4>0</h4>
+                                    <p class="text-muted">Tickets Booked</p>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="p-3">
+                                    <i class="fas fa-calendar-check fa-3x text-info mb-3"></i>
+                                    <h4>0</h4>
+                                    <p class="text-muted">Upcoming Visits</p>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="p-3">
+                                    <i class="fas fa-star fa-3x text-warning mb-3"></i>
+                                    <h4>0</h4>
+                                    <p class="text-muted">Loyalty Points</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    {{>footer}}
+    {{>jslink}}
+</body>
+</html>
